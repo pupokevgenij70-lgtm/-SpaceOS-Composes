@@ -5,12 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: read
-
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
@@ -23,13 +20,8 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - uses: android-actions/setup-android@v3
-
       - name: Extract source
-        run: unzip SpaceOS-Compose-0.4.0-source.zip
-
-      - name: Prepare Android SDK
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        run: unzip -o SpaceOS-Compose-0.4.0-source.zip
 
       - name: Build APK
         working-directory: SpaceOS-Compose-0.4.0
