@@ -26,10 +26,10 @@ jobs:
       - name: Extract source
         run: unzip SpaceOS-Compose-0.4.0-source.zip
 
-      - name: Prepare Android SDK
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      -       - uses: android-actions/setup-android@v3
 
-      - name: Build APK
+      - name: Prepare Android SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0" - name: Build APK
         working-directory: SpaceOS-Compose-0.4.0
         run: gradle --no-daemon :app:assembleDebug
 
