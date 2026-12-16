@@ -1,0 +1,45 @@
+name: Build OpenClone RU
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/openclone-ru.yml'
+      - 'OpenClone-RU-0.4.5-source.zip'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Extract source
+        run: unzip -o OpenClone-RU-0.4.5-source.zip
+
+      - name: Check localization
+        working-directory: OpenClone-RU-0.4.5
+        run: python3 tools/check_localization.py
+
+      - name: Build APK
+        working-directory: OpenClone-RU-0.4.5
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OpenClone-RU-APK
+          path: OpenClone-RU-0.4.5/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
